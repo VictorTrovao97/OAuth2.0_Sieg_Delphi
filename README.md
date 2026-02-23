@@ -115,14 +115,14 @@ end;
 
 ### 3. Obter token para chamadas às APIs SIEG
 
-Antes de cada chamada às APIs fiscais da SIEG, obtenha o token **definitivo** e envie no header `Authorization: Bearer <token>`. O SDK renova o token automaticamente quando estiver perto de expirar (por padrão no 25º dia; veja `AutoRefreshThresholdSeconds` nas opções):
+Antes de cada chamada às APIs fiscais da SIEG, obtenha o token **definitivo** e envie no header `X-OAuth-Token: <token>`. O SDK renova o token automaticamente quando estiver perto de expirar (por padrão no 25º dia; veja `AutoRefreshThresholdSeconds` nas opções):
 
 ```pascal
 var
   AccessToken: string;
 begin
   AccessToken := Sieg.GetValidAccessToken(EmpresaId);
-  // Use AccessToken nas requisições à API SIEG (header Authorization: Bearer ...)
+  // Use AccessToken nas requisições à API SIEG (header X-OAuth-Token)
 end;
 ```
 
