@@ -1,0 +1,19 @@
+# Delphi
+*.dcu
+*.exe
+*.dll
+*.bpl
+*.dcp
+*.so
+*.drc
+*.map
+*.stat
+__history/
+__recovery/
+*.local
+*.identcache
+*.tvsconfig
+
+# Projeto / IDE
+*.dproj.local
+*.groupproj.local
