@@ -18,6 +18,7 @@ Biblioteca Delphi para autenticação OAuth 2.0 da SIEG em sistemas emissores de
 | `SiegAuthToken.pas` | `TSiegToken` (token e `IsExpired`) |
 | `SiegAuthStorage.pas` | `ISiegTokenStore`, `TInMemorySiegTokenStore` |
 | `SiegAuthClient.pas` | `TSiegIntegrationClient` (fluxo completo) |
+| `SiegAuthDBStorageTemplate.pas` | Exemplo de `ISiegTokenStore` usando Banco de Dados (FireDAC) |
 
 Adicione a pasta `Source` ao **Search Path** do seu projeto (Project → Options → Delphi Compiler → Search path).
 
@@ -38,10 +39,13 @@ var
 begin
   Options := TSiegOAuthOptions.Create;
   try
-    Options.ClientId := 'SEU_CLIENT_ID';
-    Options.SecretKey := 'SUA_SECRET_KEY';
-    Options.RedirectUri := 'https://seu-sistema.com/oauth/callback';
-    Options.DefaultAccessLevel := 'write';  // opcional; padrão já é write
+    // Você pode configurar via propriedades ou usar o AssignFrom para inicialização rápida:
+    Options.AssignFrom([
+      'ClientId', 'SEU_CLIENT_ID',
+      'SecretKey', 'SUA_SECRET_KEY',
+      'RedirectUri', 'https://seu-sistema.com/oauth/callback',
+      'DefaultAccessLevel', 'write'
+    ]);
 
     TokenStore := TInMemorySiegTokenStore.Create;
     Sieg := TSiegIntegrationClient.Create(Options, TokenStore);
@@ -155,7 +159,9 @@ end;
 
 ## Armazenamento em produção
 
-`TInMemorySiegTokenStore` não persiste os tokens. Implemente `ISiegTokenStore` usando banco de dados (FireDAC, ADO, etc.) ou arquivo, com `GetToken`, `SaveToken` e `DeleteToken` por chave de conta (ex.: CNPJ ou ID da empresa).
+`TInMemorySiegTokenStore` não persiste os tokens. Em produção, você deve persistir as informações no banco de dados, para que a autenticação não seja perdida ao reiniciar o aplicativo. 
+
+Para facilitar, a biblioteca inclui o modelo **`SiegAuthDBStorageTemplate.pas`**. Ele possui um exemplo completo de como persistir o Token usando componentes de banco de dados (`FireDAC`). Você pode copiá-lo para o seu projeto, alterar as consultas SQL para a sua estrutura de tabelas e modificar para os componentes de conexão da sua preferência (`ADO`, `dbExpress`, `UniDAC`, etc).
 
 ---
 

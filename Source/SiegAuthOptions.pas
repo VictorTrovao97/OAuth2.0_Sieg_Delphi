@@ -52,10 +52,34 @@ begin
 end;
 
 procedure TSiegOAuthOptions.AssignFrom(const AOptions: TArray<string>);
+var
+  I: Integer;
+  Key, Value: string;
 begin
   // Par de nome/valor alternados: ['ClientId','xxx','SecretKey','yyy',...]
-  // Opcional: em projetos reais pode-se usar um TStrings ou record.
-  // Por simplicidade, o emissor define as propriedades diretamente após Create.
+  I := 0;
+  while I < Length(AOptions) - 1 do
+  begin
+    Key := Trim(AOptions[I]);
+    Value := AOptions[I + 1];
+    
+    if SameText(Key, 'ClientId') then
+      ClientId := Value
+    else if SameText(Key, 'SecretKey') then
+      SecretKey := Value
+    else if SameText(Key, 'RedirectUri') then
+      RedirectUri := Value
+    else if SameText(Key, 'BaseAuthorizeUrl') then
+      BaseAuthorizeUrl := Value
+    else if SameText(Key, 'BaseApiUrl') then
+      BaseApiUrl := Value
+    else if SameText(Key, 'DefaultAccessLevel') then
+      DefaultAccessLevel := Value
+    else if SameText(Key, 'AutoRefreshThresholdSeconds') then
+      AutoRefreshThresholdSeconds := StrToIntDef(Value, SIEG_AUTO_REFRESH_THRESHOLD_SECONDS);
+      
+    Inc(I, 2);
+  end;
 end;
 
 end.
